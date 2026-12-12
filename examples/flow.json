@@ -1,0 +1,158 @@
+[
+  {
+    "action": "register",
+    "body": {
+      "patent": "P",
+      "holder": "青海机电",
+      "regions": [
+        "CN"
+      ],
+      "valid_to": 300
+    },
+    "expect": {
+      "holder": "青海机电"
+    }
+  },
+  {
+    "action": "quote",
+    "body": {
+      "offer": "A",
+      "patent": "P",
+      "region": "CN",
+      "terms": [
+        "轴承",
+        "AX"
+      ],
+      "royalty": 90
+    },
+    "expect": {
+      "status": "draft"
+    }
+  },
+  {
+    "action": "publish",
+    "body": {
+      "segment": "P:CN",
+      "offer": "A",
+      "operation": "list"
+    },
+    "expect": {
+      "visible": "A"
+    }
+  },
+  {
+    "action": "quote",
+    "body": {
+      "offer": "B",
+      "patent": "P",
+      "region": "CN",
+      "terms": [
+        "轴承",
+        "BY"
+      ],
+      "royalty": 75
+    },
+    "expect": {
+      "royalty": 75
+    }
+  },
+  {
+    "action": "publish",
+    "body": {
+      "segment": "P:CN",
+      "offer": "B",
+      "operation": "list"
+    },
+    "expect": {
+      "predecessor": "A"
+    }
+  },
+  {
+    "action": "seek",
+    "body": {
+      "ticket": "T",
+      "region": "CN",
+      "keywords": [
+        "轴承"
+      ],
+      "ceiling": 100,
+      "day": 80
+    },
+    "expect": {
+      "matches": [
+        "B"
+      ]
+    }
+  },
+  {
+    "action": "introduce",
+    "body": {
+      "contact": "I",
+      "ticket": "T",
+      "offer": "B",
+      "day": 81
+    },
+    "expect": {
+      "basis_points": 75
+    }
+  },
+  {
+    "action": "publish",
+    "body": {
+      "segment": "P:CN",
+      "offer": "A",
+      "operation": "withdraw"
+    },
+    "error": "not_head"
+  },
+  {
+    "action": "publish",
+    "body": {
+      "segment": "P:CN",
+      "offer": "B",
+      "operation": "withdraw"
+    },
+    "expect": {
+      "visible": "A"
+    }
+  },
+  {
+    "action": "introduce",
+    "body": {
+      "contact": "J",
+      "ticket": "T",
+      "offer": "B",
+      "day": 82
+    },
+    "error": "requery_offer"
+  },
+  {
+    "action": "seek",
+    "body": {
+      "ticket": "U",
+      "region": "CN",
+      "keywords": [
+        "ＡＸ"
+      ],
+      "ceiling": 100,
+      "day": 83
+    },
+    "expect": {
+      "matches": [
+        "A"
+      ]
+    }
+  },
+  {
+    "action": "introduce",
+    "body": {
+      "contact": "K",
+      "ticket": "U",
+      "offer": "A",
+      "day": 84
+    },
+    "expect": {
+      "basis_points": 90
+    }
+  }
+]
